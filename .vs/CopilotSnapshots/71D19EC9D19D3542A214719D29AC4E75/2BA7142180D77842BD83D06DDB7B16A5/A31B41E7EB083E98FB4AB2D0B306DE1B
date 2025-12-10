@@ -1,0 +1,80 @@
+﻿#ifndef _TIMER_H_
+#define _TIMER_H_
+
+#include <functional>
+#include <algorithm>
+
+class Timer
+{
+public:
+	Timer() = default;
+	~Timer() = default;
+
+	void restart() // 重置计时状态
+	{
+		pass_time = 0;
+		shotted = false;
+		paused = false;
+	}
+
+	void set_wait_time(double val)
+	{
+		wait_time = val;
+	}
+
+	void set_one_shot(bool flag)
+	{
+		one_shot = flag;
+	}
+
+	void set_on_timeout(std::function<void()> on_timeout)
+	{
+		this->on_timeout = on_timeout;
+	}
+
+	void pause()
+	{
+		paused = true;
+	}
+
+	void resume()
+	{
+		paused = false;
+	}
+
+	void on_update(double delta)
+	{
+		if (paused) return;
+
+		pass_time += delta;
+		if (pass_time >= wait_time && wait_time > 0.0)
+		{
+			bool can_shot = (!one_shot || (one_shot && !shotted));
+			shotted = true;
+			if (can_shot && on_timeout)
+				on_timeout();
+
+			pass_time -= wait_time;
+		}
+	}
+
+	// 新增：获取剩余时间（秒），如果未设置 wait_time 返回 0
+	double get_remaining() const
+	{
+		if (wait_time <= 0.0) return 0.0;
+		return std::max(0.0, wait_time - pass_time);
+	}
+
+	double get_wait_time() const { return wait_time; }
+	bool is_paused() const { return paused; }
+
+private:
+	double pass_time = 0;
+	double wait_time = 0;
+	bool paused = false;
+	bool shotted = false;
+	bool one_shot = false;
+	std::function<void()> on_timeout;
+};
+
+#endif // !_TIMER_H_

@@ -1,0 +1,698 @@
+﻿#ifndef _GAME_MANAGER_H_
+#define _GAME_MANAGER_H_
+
+#include "banner.h"
+#include "manager.h"
+#include "config_manager.h"
+#include "enemy_manager.h"
+#include "wave_manager.h"
+#include "resources_manager.h"
+#include "tower_manager.h"
+#include "bullet_manager.h"
+#include "status_bar.h"
+#include "panel.h"
+#include "place_panel.h"
+#include "upgrade_panel.h"
+#include "player_manager.h"
+#include "start_screen.h"
+#include "settings_panel.h" // 新增
+
+#include <SDL.h>
+#include <SDL_ttf.h>
+#include <SDL_image.h>
+#include <SDL_mixer.h>
+#include <SDL2_gfxPrimitives.h>
+
+class GameManager : public Manager<GameManager>
+{
+	friend class Manager<GameManager>;
+
+public:
+	int run(int argc, char** argv)
+	{
+		// 在进入主循环前显示启动界面（保持现有逻辑）
+		{
+			StartScreen start;
+			TTF_Font* mainFont = nullptr;
+			auto& font_pool = ResourcesManager::instance()->get_font_pool();
+			auto it = font_pool.find(ResID::Font_Main);
+			if (it != font_pool.end())
+				mainFont = it->second;
+
+			if (mainFont && start.init(renderer, mainFont))
+			{
+				Uint64 last_counter = SDL_GetPerformanceCounter();
+				const Uint64 counter_freq = SDL_GetPerformanceFrequency();
+
+				while (!is_quit && !start.finished())
+				{
+					while (SDL_PollEvent(&event))
+					{
+						start.handle_event(event);
+						if (start.quit_requested()) { is_quit = true; break; }
+						if (event.type == SDL_QUIT) { is_quit = true; break; }
+					}
+					if (is_quit) break;
+
+					Uint64 current_counter = SDL_GetPerformanceCounter();
+					double delta = (double)(current_counter - last_counter) / counter_freq;
+					last_counter = current_counter;
+					start.update(delta);
+
+					SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+					SDL_RenderClear(renderer);
+
+					start.render();
+
+					SDL_RenderPresent(renderer);
+
+					// 固定帧率
+					if (delta * 1000 < 1000.0 / 60)
+						SDL_Delay((Uint32)(1000.0 / 60 - delta * 1000));
+				}
+
+				start.destroy();
+			}
+		}
+
+		// 启动界面结束或未能初始化后，播放 BGM 并进入主循环（保持原逻辑）
+		Mix_FadeInMusic(ResourcesManager::instance()->get_music_pool().find(ResID::Music_BGM)->second, -1, 1500);
+
+		Uint64 last_counter = SDL_GetPerformanceCounter();
+		const Uint64 counter_freq = SDL_GetPerformanceFrequency();
+
+		while (!is_quit)
+		{
+			while (SDL_PollEvent(&event))
+				on_input();
+
+			Uint64 current_counter = SDL_GetPerformanceCounter();
+			double delta = (double)(current_counter - last_counter) / counter_freq;
+			last_counter = current_counter;
+			if (delta * 1000 < 1000.0 / 60)
+				SDL_Delay((Uint32)(1000.0 / 60 - delta * 1000));
+
+			on_update(delta);
+
+			SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+			SDL_RenderClear(renderer);
+
+			on_render();
+
+			// 绘制右上角按钮（在全局渲染完成前画）
+			draw_top_right_buttons();
+
+			SDL_RenderPresent(renderer);
+		}
+
+		return 0;
+	}
+
+protected:
+	GameManager()
+	{
+		init_assert(!SDL_Init(SDL_INIT_EVERYTHING), u8"Fail SDL！");
+		init_assert(IMG_Init(IMG_INIT_JPG | IMG_INIT_PNG), u8"Fail SDL_IMG！");
+		init_assert(Mix_Init(MIX_INIT_MP3), u8"Fail SDL_mixer！");
+		init_assert(!TTF_Init(), u8"Fail SDL_ttf!");
+
+		Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048);
+
+		SDL_SetHint(SDL_HINT_IME_SHOW_UI, "1");
+
+		ConfigManager* config = ConfigManager::instance();
+
+		init_assert(config->map.load("map.csv"), u8"fail map!");
+		init_assert(config->load_level_config("level.json"), u8"fail level config!");
+		init_assert(config->load_game_config("config.json"), u8"fail config!");
+
+		window = SDL_CreateWindow(config->basic_template.window_title.c_str(), SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
+			config->basic_template.window_width, config->basic_template.window_height, SDL_WINDOW_SHOWN);
+		init_assert(window, u8"fail create window!");
+
+		renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC | SDL_RENDERER_TARGETTEXTURE);
+		init_assert(renderer, u8"fail create renderer!");
+
+		init_assert(ResourcesManager::instance()->load_from_file(renderer), u8"fail create renderer!");
+
+		init_assert(generate_tile_map_texture(), u8"fail get_map!");
+
+		status_bar.set_position(15, 15);
+
+		banner = new Banner();
+		place_panel = new PlacePanel();
+		upgrade_panel = new UpgradePanel();
+
+		// 新增：设置面板与暂停状态
+		is_paused = false;
+		settings_panel = new SettingsPanel();
+		// 从 ResourcesManager 取字体初始化设置面板
+		{
+			TTF_Font* mainFont = nullptr;
+			auto& font_pool = ResourcesManager::instance()->get_font_pool();
+			auto it = font_pool.find(ResID::Font_Main);
+			if (it != font_pool.end()) mainFont = it->second;
+			settings_panel->init(window, renderer, mainFont);
+		}
+	}
+
+	~GameManager()
+	{
+		delete settings_panel;
+		SDL_DestroyRenderer(renderer);
+		SDL_DestroyWindow(window);
+
+		TTF_Quit();
+		Mix_Quit();
+		IMG_Quit();
+		SDL_Quit();
+	}
+
+private:
+	SDL_Event event;
+	bool is_quit = false;
+
+	StatusBar status_bar;
+
+	SDL_Window* window = nullptr;
+	SDL_Renderer* renderer = nullptr;
+
+	SDL_Texture* tex_tile_map = nullptr;
+
+	Panel* place_panel = nullptr;
+	Panel* upgrade_panel = nullptr;
+	Banner* banner = nullptr;
+
+	// 新增
+	SettingsPanel* settings_panel = nullptr;
+	bool is_paused = false;
+
+	// 仅展示修改并替换到你的 GameManager 类中关键片段（其余保持不变）
+	double last_frame_delta = 1.0 / 60.0;
+	double fps_smooth = 60.0;
+
+private:
+	void init_assert(bool flag, const char* err_msg)
+	{
+		if (flag) return;
+
+		SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, u8"fail !", err_msg, window);
+		exit(-1);
+	}
+
+	// on_input() 中的修改：优先处理顶部按钮点击事件，并支持 settings panel relayout
+	void on_input()
+	{
+		static SDL_Point pos_center;
+		static SDL_Point idx_tile_selected;
+		static ConfigManager* instance = ConfigManager::instance();
+
+		// 如果设置面板正在显示，把事件直接交给它（并检查是否需要重建布局）
+		if (settings_panel && settings_panel->is_visible())
+		{
+			settings_panel->handle_event(event);
+			if (settings_panel->quit_requested()) is_quit = true;
+			if (settings_panel->take_relayout_flag())
+			{
+				// 切换全屏后需要重新生成贴图以适配新窗口尺寸
+				generate_tile_map_texture();
+			}
+			return;
+		}
+
+		// 先处理键盘快捷键
+		if (event.type == SDL_KEYDOWN && event.key.keysym.sym == SDLK_p)
+		{
+			is_paused = !is_paused;
+			return;
+		}
+
+		// 如果处于暂停状态，消费大多数鼠标点击（但允许打开设置）
+		if (is_paused)
+		{
+			// 允许点击设置按钮区域打开设置
+			if (event.type == SDL_MOUSEBUTTONDOWN && event.button.button == SDL_BUTTON_LEFT)
+			{
+				int mx = event.button.x, my = event.button.y;
+				int w, h;
+				SDL_GetWindowSize(window, &w, &h);
+				const int btn_w = 80, btn_h = 34, gap = 8;
+				int x_settings = w - btn_w - 12;
+				int y = 12;
+				// 点击设置打开
+				if (mx >= x_settings && mx <= x_settings + btn_w && my >= y && my <= y + btn_h)
+				{
+					if (settings_panel) settings_panel->show();
+				}
+			}
+			// 暂停期间不继续处理地图点击、放塔等
+			return;
+		}
+
+		// 优先处理右上角按钮的鼠标点击（若点击到按钮则消费事件，避免继续放塔等）
+		if (event.type == SDL_MOUSEBUTTONDOWN && event.button.button == SDL_BUTTON_LEFT)
+		{
+			int mx = event.button.x, my = event.button.y;
+			int w, h;
+			SDL_GetWindowSize(window, &w, &h);
+			const int btn_w = 80, btn_h = 34, gap = 8;
+			int x_settings = w - btn_w - 12;
+			int y = 12;
+			int x_pause = x_settings - btn_w - gap;
+
+			// 点击暂停按钮
+			if (mx >= x_pause && mx <= x_pause + btn_w && my >= y && my <= y + btn_h)
+			{
+				is_paused = !is_paused;
+				return; // 消费此事件
+			}
+			// 点击设置按钮
+			if (mx >= x_settings && mx <= x_settings + btn_w && my >= y && my <= y + btn_h)
+			{
+				if (settings_panel) settings_panel->show();
+				return; // 消费事件，后续事件不会触发放塔
+			}
+		}
+
+		// 继续地图点击逻辑（只有在未消费按钮事件时才会到这里）
+		switch (event.type)
+		{
+		case SDL_QUIT:
+			is_quit = true;
+			break;
+		case SDL_MOUSEBUTTONDOWN:
+			if (instance->is_game_over)
+				break;
+			if (get_cursor_idx_tile(idx_tile_selected, event.motion.x, event.motion.y))
+			{
+				get_selected_tile_center_pos(pos_center, idx_tile_selected);
+
+				if (check_home(idx_tile_selected))
+				{
+					upgrade_panel->set_idx_tile(idx_tile_selected);
+					upgrade_panel->set_center_pos(pos_center);
+					upgrade_panel->show();
+				}
+				else if (can_place_tower(idx_tile_selected))
+				{
+					place_panel->set_idx_tile(idx_tile_selected);
+					place_panel->set_center_pos(pos_center);
+					place_panel->show();
+				}
+			}
+			break;
+		default:
+			break;
+		}
+
+		if (!instance->is_game_over)
+		{
+			place_panel->on_input(event);
+			upgrade_panel->on_input(event);
+			PlayerManager::instance()->on_input(event);
+		}
+	}
+
+	void on_update(double delta)
+	{
+		static bool is_game_over_last_tick = false;
+		static ConfigManager* instance = ConfigManager::instance();
+
+		// 如果设置面板打开或处于暂停则跳过游戏实体更新（但可以继续渲染 UI）
+		if (settings_panel && settings_panel->is_visible()) return;
+		if (is_paused) return;
+
+		if (!instance->is_game_over)
+		{
+			status_bar.on_update(renderer);
+			place_panel->on_update(renderer);
+			upgrade_panel->on_update(renderer);
+			WaveManager::instance()->on_update(delta);
+			EnemyManager::instance()->on_update(delta);
+			CoinManager::instance()->on_update(delta);
+			BulletManager::instance()->on_update(delta);
+			TowerManager::instance()->on_update(delta);
+			PlayerManager::instance()->on_update(delta);
+
+			return;
+		}
+
+		if (!is_game_over_last_tick && instance->is_game_over)
+		{
+			static const ResourcesManager::SoundPool& sound_pool
+				= ResourcesManager::instance()->get_sound_pool();
+
+			Mix_FadeOutMusic(1500);
+			Mix_PlayChannel(-1, sound_pool.find(instance->is_game_win ? ResID::Sound_Win : ResID::Sound_Loss)->second, 0);
+		}
+
+		is_game_over_last_tick = instance->is_game_over;
+
+		banner->on_update(delta);
+		if (banner->check_end_dispaly())
+			is_quit = true;
+	}
+
+	void on_render()
+	{
+		static ConfigManager* instance = ConfigManager::instance();
+		static SDL_Rect& rect_dst = instance->rect_tile_map;
+		SDL_RenderCopy(renderer, tex_tile_map, nullptr, &rect_dst);
+
+		EnemyManager::instance()->on_render(renderer);
+		CoinManager::instance()->on_render(renderer);
+		BulletManager::instance()->on_render(renderer);
+		TowerManager::instance()->on_render(renderer);
+		PlayerManager::instance()->on_render(renderer);
+
+		if (!instance->is_game_over)
+		{
+			place_panel->on_render(renderer);
+			upgrade_panel->on_render(renderer);
+			status_bar.on_render(renderer);
+
+			// 顶部波次进度/波内进度条
+			draw_wave_progress();
+
+			// 若暂停，绘制半透明遮罩与文字
+			if (is_paused)
+			{
+				int w, h;
+				SDL_GetWindowSize(window, &w, &h);
+				SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
+				SDL_SetRenderDrawColor(renderer, 0, 0, 0, 160);
+				SDL_Rect full = { 0,0,w,h };
+				SDL_RenderFillRect(renderer, &full);
+
+				// 文字
+				TTF_Font* mainFont = nullptr;
+				auto& font_pool = ResourcesManager::instance()->get_font_pool();
+				auto it = font_pool.find(ResID::Font_Main);
+				if (it != font_pool.end()) mainFont = it->second;
+				if (mainFont)
+				{
+					SDL_Color c = { 255,255,255,255 };
+					SDL_Surface* s = TTF_RenderUTF8_Blended(mainFont, u8"已暂停 (P 恢复)", c);
+					if (s)
+					{
+						SDL_Texture* t = SDL_CreateTextureFromSurface(renderer, s);
+						SDL_Rect dst = { (w - s->w) / 2, (h - s->h) / 2, s->w, s->h };
+						SDL_RenderCopy(renderer, t, nullptr, &dst);
+						SDL_DestroyTexture(t);
+						SDL_FreeSurface(s);
+					}
+				}
+			}
+
+			// 如果设置面板可见，绘制面板（覆盖）
+			if (settings_panel && settings_panel->is_visible())
+			{
+				settings_panel->render();
+			}
+
+			return;
+		}
+
+		int width_screen, height_screen;
+		SDL_GetWindowSizeInPixels(window, &width_screen, &height_screen);
+		banner->set_center_position({ (double)width_screen / 2, (double)height_screen / 2 });
+		banner->on_render(renderer);
+	}
+
+	// 在渲染结束前绘制右上按钮并处理点击（同步 on_input 需要的简单逻辑）
+	void draw_top_right_buttons()
+	{
+		int w, h;
+		SDL_GetWindowSize(window, &w, &h);
+		const int btn_w = 80, btn_h = 34, gap = 8;
+		int x_settings = w - btn_w - 12;
+		int y = 12;
+		int x_pause = x_settings - btn_w - gap;
+
+		// 背景按钮
+		roundedBoxRGBA(renderer, x_pause, y, x_pause + btn_w, y + btn_h, 6, 40, 40, 48, 220);
+		roundedBoxRGBA(renderer, x_settings, y, x_settings + btn_w, y + btn_h, 6, 40, 40, 48, 220);
+
+		// 文本
+		TTF_Font* mainFont = nullptr;
+		auto& font_pool = ResourcesManager::instance()->get_font_pool();
+		auto it = font_pool.find(ResID::Font_Main);
+		if (it != font_pool.end()) mainFont = it->second;
+
+		SDL_Color col = { 230,230,230,255 };
+		if (mainFont)
+		{
+			SDL_Surface* s1 = TTF_RenderUTF8_Blended(mainFont, u8"暂停 (P)", col);
+			if (s1)
+			{
+				SDL_Texture* t1 = SDL_CreateTextureFromSurface(renderer, s1);
+				SDL_Rect d1 = { x_pause + (btn_w - s1->w) / 2, y + (btn_h - s1->h) / 2, s1->w, s1->h };
+				SDL_RenderCopy(renderer, t1, nullptr, &d1);
+				SDL_DestroyTexture(t1);
+				SDL_FreeSurface(s1);
+			}
+
+			SDL_Surface* s2 = TTF_RenderUTF8_Blended(mainFont, u8"设置", col);
+			if (s2)
+			{
+				SDL_Texture* t2 = SDL_CreateTextureFromSurface(renderer, s2);
+				SDL_Rect d2 = { x_settings + (btn_w - s2->w) / 2, y + (btn_h - s2->h) / 2, s2->w, s2->h };
+				SDL_RenderCopy(renderer, t2, nullptr, &d2);
+				SDL_DestroyTexture(t2);
+				SDL_FreeSurface(s2);
+			}
+		}
+	}
+
+	// generate_tile_map_texture: 使用当前窗口尺寸计算居中，并在创建前销毁旧的 tex_tile_map
+	bool generate_tile_map_texture()
+	{
+		const Map& map = ConfigManager::instance()->map;
+		const TileMap& tile_map = map.get_tile_map();
+		SDL_Rect& rect_tile_map = ConfigManager::instance()->rect_tile_map;
+		SDL_Texture* tex_tile_set = ResourcesManager::instance()->get_texture_pool().find(ResID::Tex_Tileset)->second;
+
+		int width_tex_tile_set, height_tex_tile_set;
+		SDL_QueryTexture(tex_tile_set, nullptr, nullptr, &width_tex_tile_set, &height_tex_tile_set);
+		int num_tile_single_line = (int)std::ceil((double)width_tex_tile_set / SIZE_TILE);
+
+		int width_tex_tile_map = (int)map.get_width() * SIZE_TILE;
+		int height_tex_tile_map = (int)map.get_height() * SIZE_TILE;
+
+		// 销毁旧纹理（如果存在）
+		if (tex_tile_map)
+		{
+			SDL_DestroyTexture(tex_tile_map);
+			tex_tile_map = nullptr;
+		}
+
+		tex_tile_map = SDL_CreateTexture(renderer, SDL_PIXELFORMAT_ARGB8888,
+			SDL_TEXTUREACCESS_TARGET, width_tex_tile_map, height_tex_tile_map);
+		if (!tex_tile_map) return false;
+
+		// 使用当前窗口大小来居中
+		int win_w = 0, win_h = 0;
+		SDL_GetWindowSize(window, &win_w, &win_h);
+
+		rect_tile_map.x = (win_w - width_tex_tile_map) / 2;
+		rect_tile_map.y = (win_h - height_tex_tile_map) / 2;
+		rect_tile_map.w = width_tex_tile_map;
+		rect_tile_map.h = height_tex_tile_map;
+
+		SDL_SetTextureBlendMode(tex_tile_map, SDL_BLENDMODE_BLEND);
+		SDL_SetRenderTarget(renderer, tex_tile_map);
+
+		for (int y = 0; y < map.get_height(); y++)
+		{
+			for (int x = 0; x < map.get_width(); x++)
+			{
+				SDL_Rect rect_src;
+				const Tile& tile = tile_map[y][x];
+
+				const SDL_Rect& rect_dst =
+				{
+					x * SIZE_TILE, y * SIZE_TILE,
+					SIZE_TILE, SIZE_TILE
+				};
+
+				rect_src =
+				{
+					(tile.terrian % num_tile_single_line) * SIZE_TILE,
+					(tile.terrian / num_tile_single_line) * SIZE_TILE,
+					SIZE_TILE, SIZE_TILE
+				};
+				SDL_RenderCopy(renderer, tex_tile_set, &rect_src, &rect_dst);
+
+				if (tile.decoration >= 0)
+				{
+					rect_src =
+					{
+						(tile.decoration % num_tile_single_line) * SIZE_TILE,
+						(tile.decoration / num_tile_single_line) * SIZE_TILE,
+						SIZE_TILE, SIZE_TILE
+					};
+					SDL_RenderCopy(renderer, tex_tile_set, &rect_src, &rect_dst);
+				}
+			}
+		}
+
+		const SDL_Point& idx_home = map.get_idx_home();
+		const SDL_Rect rect_dst =
+		{
+			idx_home.x * SIZE_TILE, idx_home.y * SIZE_TILE,
+			SIZE_TILE, SIZE_TILE
+		};
+		SDL_RenderCopy(renderer, ResourcesManager::instance()->get_texture_pool().find(ResID::Tex_Home)->second, nullptr, &rect_dst);
+
+		SDL_SetRenderTarget(renderer, nullptr);
+
+		return true;
+	}
+
+	bool check_home(const SDL_Point& idx_tile_selected)
+	{
+		static const Map& map = ConfigManager::instance()->map;
+		static const SDL_Point& idx_home = map.get_idx_home();
+
+		return (idx_home.x == idx_tile_selected.x && idx_home.y == idx_tile_selected.y);
+	}
+
+	bool get_cursor_idx_tile(SDL_Point& idx_tile_selected, int screen_x, int screen_y) const
+	{
+		static const Map& map = ConfigManager::instance()->map;
+		static const SDL_Rect& rect_tile_map = ConfigManager::instance()->rect_tile_map;
+
+		if (screen_x < rect_tile_map.x || screen_x > rect_tile_map.x + rect_tile_map.w
+			|| screen_y	 < rect_tile_map.y || screen_y > rect_tile_map.x + rect_tile_map.h)
+			return false;
+
+		idx_tile_selected.x = std::min((screen_x - rect_tile_map.x) / SIZE_TILE, (int)map.get_width() - 1);
+		idx_tile_selected.y = std::min((screen_y - rect_tile_map.y) / SIZE_TILE, (int)map.get_height() - 1);
+
+		return true;
+	}
+
+	bool can_place_tower(const SDL_Point& idx_tile_selected) const
+	{
+		static const Map& map = ConfigManager::instance()->map;
+		const Tile& tile = map.get_tile_map()[idx_tile_selected.y][idx_tile_selected.x];
+
+		return (tile.decoration < 0 && tile.direction == Tile::Direction::None && !tile.has_tower);
+	}
+
+	void get_selected_tile_center_pos(SDL_Point& pos, const SDL_Point& idx_tile_selected) const
+	{
+		static const SDL_Rect& rect_tile_map = ConfigManager::instance()->rect_tile_map;
+
+		pos.x = rect_tile_map.x + idx_tile_selected.x * SIZE_TILE + SIZE_TILE / 2;
+		pos.y = rect_tile_map.y + idx_tile_selected.y * SIZE_TILE + SIZE_TILE / 2;
+	}
+
+	// 绘制波次进度条等等
+	void draw_wave_progress()
+	{
+		WaveManager* wm = WaveManager::instance();
+		ConfigManager* cfg = ConfigManager::instance();
+
+		int total_waves = wm->get_total_waves();
+		int current_wave = wm->get_current_wave_index() + 1; // human readable
+		if (total_waves <= 0) return;
+
+		int win_w = 0, win_h = 0;
+		SDL_GetWindowSize(window, &win_w, &win_h);
+
+		// 顶部进度条背景
+		int bar_w = win_w - 200;
+		int bar_h = 20;
+		int bar_x = (win_w - bar_w) / 2;
+		int bar_y = 12;
+
+		// 背景与边框
+		roundedBoxRGBA(renderer, bar_x - 4, bar_y - 4, bar_x + bar_w + 4, bar_y + bar_h + 4, 6, 20, 20, 24, 200);
+		roundedBoxRGBA(renderer, bar_x, bar_y, bar_x + bar_w, bar_y + bar_h, 4, 60, 60, 80, 220);
+
+		// 当前波比例（按波次）
+		double wave_progress = (double)(current_wave - 1) / (double)total_waves;
+		int filled = (int)(wave_progress * bar_w);
+		boxRGBA(renderer, bar_x, bar_y, bar_x + filled, bar_y + bar_h, 120, 100, 180, 220);
+
+		// 右侧文本： 当前波 / 总波
+		TTF_Font* mainFont = nullptr;
+		auto& font_pool = ResourcesManager::instance()->get_font_pool();
+		auto it = font_pool.find(ResID::Font_Main);
+		if (it != font_pool.end()) mainFont = it->second;
+
+		if (mainFont)
+		{
+			SDL_Color col = { 230,230,230,255 };
+			char buf[64];
+			snprintf(buf, sizeof(buf), "Wave %d / %d", current_wave, total_waves);
+			SDL_Surface* s = TTF_RenderUTF8_Blended(mainFont, buf, col);
+			if (s)
+			{
+				SDL_Texture* t = SDL_CreateTextureFromSurface(renderer, s);
+				SDL_Rect d = { bar_x + (bar_w - s->w) / 2, bar_y + (bar_h - s->h) / 2, s->w, s->h };
+				SDL_RenderCopy(renderer, t, nullptr, &d);
+				SDL_DestroyTexture(t);
+				SDL_FreeSurface(s);
+			}
+		}
+
+		// 小进度条：本波怪物剩余提示（像 Minecraft 的袭击条）
+		int total_in_wave = wm->get_current_wave_total_count();
+		int spawned = wm->get_current_wave_spawned_count();
+		int alive = (int)EnemyManager::instance()->get_enemy_list().size();
+		int remaining = std::max(0, total_in_wave - spawned + alive); // 保守估算
+
+		// 当波已开始或正在倒计时时显示小条
+		int small_w = bar_w / 2;
+		int small_h = 8;
+		int small_x = (win_w - small_w) / 2;
+		int small_y = bar_y + bar_h + 10;
+
+		roundedBoxRGBA(renderer, small_x - 2, small_y - 2, small_x + small_w + 2, small_y + small_h + 2, 4, 30, 30, 30, 200);
+		roundedBoxRGBA(renderer, small_x, small_y, small_x + small_w, small_y + small_h, 3, 70, 70, 80, 220);
+
+		int filled_small = 0;
+		if (total_in_wave > 0)
+		{
+			int already = std::min(total_in_wave, spawned);
+			int done = std::min(total_in_wave, spawned - remaining + alive); // approximate
+			double ratio_done = (double)(total_in_wave - remaining) / (double)total_in_wave;
+			filled_small = (int)(ratio_done * small_w);
+		}
+
+		// 渐变或填充表示剩余
+		boxRGBA(renderer, small_x, small_y, small_x + filled_small, small_y + small_h, 200, 80, 80, 220);
+
+		// 波结束后下一波倒计时显示
+		if (!wm->is_wave_active())
+		{
+			double tnext = wm->get_time_to_next_wave();
+			if (tnext > 0.0)
+			{
+				char buf2[64];
+				snprintf(buf2, sizeof(buf2), "下一波来袭：%.1f s", tnext);
+				if (mainFont)
+				{
+					SDL_Color col2 = { 240,240,240,220 };
+					SDL_Surface* s2 = TTF_RenderUTF8_Blended(mainFont, buf2, col2);
+					if (s2)
+					{
+						SDL_Texture* t2 = SDL_CreateTextureFromSurface(renderer, s2);
+						SDL_Rect d2 = { (win_w - s2->w) / 2, small_y + small_h + 8, s2->w, s2->h };
+						SDL_RenderCopy(renderer, t2, nullptr, &d2);
+						SDL_DestroyTexture(t2);
+						SDL_FreeSurface(s2);
+					}
+				}
+			}
+		}
+	}
+
+	// 绘制右下角的 FPS
+	// (removed - SettingsPanel no longer supports FPS setting)
+
+};
+
+#endif // !_GAME_MANAGER_H_

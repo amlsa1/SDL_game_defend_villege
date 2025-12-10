@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Release\\config_manager.h.obj",
+            "outputs": [
+                "D:\\MY Files\\code\\TDgame\\TDgame\\x64\\Release\\vc145.pdb",
+                "x64\\Release\\",
+                "D:\\MY Files\\code\\TDgame\\TDgame\\x64\\Release\\config_manager.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "config_manager.h",
+                    "source-path": "d:\\my files\\code\\tdgame\\tdgame\\config_manager.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}

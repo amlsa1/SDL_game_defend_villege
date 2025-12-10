@@ -1,0 +1,330 @@
+﻿#pragma once
+#ifndef _SETTINGS_PANEL_H_
+#define _SETTINGS_PANEL_H_
+
+#include <SDL.h>
+#include <SDL_ttf.h>
+#include <SDL_mixer.h>
+#include <SDL2_gfxPrimitives.h>
+#include <string>
+#include <vector>
+#include <algorithm>
+
+class SettingsPanel
+{
+public:
+	SettingsPanel() = default;
+	~SettingsPanel() { destroy(); }
+
+	bool init(SDL_Window* win, SDL_Renderer* ren, TTF_Font* f)
+	{
+		if (!win || !ren || !f) return false;
+		window = win;
+		renderer = ren;
+		font = f;
+
+		visible = false;
+		bgm_enabled = true;
+		volume = Mix_VolumeMusic(-1);
+
+		// panel default size (will center)
+		panel_w = 520;
+		panel_h = 360;
+		margin = 24;
+
+		dragging_slider = false;
+		show_tutorial = false;
+		tutorial_scroll = 0;
+
+		// example tutorial lines (can be localized)
+		tutorial_lines = {
+			u8"控制教程:",
+			u8"移动: W A S D 键 控制 上 左 下 右",
+			u8"技能: J (闪光), K (冲击)",
+			u8"放置防御塔: 点击空地并选择塔种类 (放置面板) ",
+			u8"升级防御塔: 点击主基地(home) 并在升级面板中选择",
+			u8"拾取金币: 走到金币处会自动拾取",
+			u8"暂停: 按 P 或 点击右上暂停按钮",
+			u8"目标: 守护家园, 防止怪物攻占",
+			u8"提示: 在设置中可关闭/开启背景音乐并调节音量"
+		};
+
+		return true;
+	}
+
+	void show() { visible = true; }
+	void hide() { visible = false; show_tutorial = false; dragging_slider = false; }
+	bool is_visible() const { return visible; }
+
+	void handle_event(const SDL_Event& e)
+	{
+		if (!visible) return;
+
+		update_geometry();
+
+		if (e.type == SDL_QUIT)
+		{ request_quit = true; return; }
+
+		if (e.type == SDL_KEYDOWN)
+		{
+			if (e.key.keysym.sym == SDLK_ESCAPE || e.key.keysym.sym == SDLK_RETURN)
+			{
+				if (show_tutorial) show_tutorial = false;
+				else hide();
+			}
+			else if (e.key.keysym.sym == SDLK_UP)
+			{
+				if (show_tutorial) { tutorial_scroll = std::max(0, tutorial_scroll - 1); }
+			}
+			else if (e.key.keysym.sym == SDLK_DOWN)
+			{
+				if (show_tutorial) { tutorial_scroll = tutorial_scroll + 1; }
+			}
+			return;
+		}
+
+		if (!show_tutorial)
+		{
+			if (e.type == SDL_MOUSEBUTTONDOWN && e.button.button == SDL_BUTTON_LEFT)
+			{
+				int mx = e.button.x, my = e.button.y;
+
+				// BGM toggle area
+				SDL_Rect r_bgm = { panel_x + margin, panel_y + margin + 52, 48, 28 };
+				if (point_in_rect(mx, my, r_bgm))
+				{
+					bgm_enabled = !bgm_enabled;
+					apply_bgm_enabled();
+					return;
+				}
+
+				// Tutorial button
+				SDL_Rect r_tutorial = { panel_x + margin, panel_y + margin + 100, panel_w - 2 * margin, 36 };
+				if (point_in_rect(mx, my, r_tutorial))
+				{
+					show_tutorial = true;
+					return;
+				}
+
+				// Slider area (moved down to avoid overlap)
+				SDL_Rect r_slider = get_slider_rect();
+				if (point_in_rect(mx, my, r_slider))
+				{
+					dragging_slider = true;
+					update_slider_with_mouse(mx);
+					return;
+				}
+			}
+
+			if (e.type == SDL_MOUSEMOTION && dragging_slider)
+			{
+				update_slider_with_mouse(e.motion.x);
+				return;
+			}
+
+			if (e.type == SDL_MOUSEBUTTONUP && e.button.button == SDL_BUTTON_LEFT && dragging_slider)
+			{
+				dragging_slider = false;
+				return;
+			}
+		}
+		else
+		{
+			// tutorial page events
+			if (e.type == SDL_MOUSEBUTTONDOWN && e.button.button == SDL_BUTTON_LEFT)
+			{
+				int mx = e.button.x, my = e.button.y;
+				SDL_Rect r_back = { panel_x + margin, panel_y + panel_h - margin - 44, 96, 34 };
+				if (point_in_rect(mx, my, r_back)) { show_tutorial = false; return; }
+			}
+
+			if (e.type == SDL_MOUSEWHEEL)
+			{
+				if (e.wheel.y > 0) tutorial_scroll = std::max(0, tutorial_scroll - 3);
+				else tutorial_scroll = tutorial_scroll + 3;
+			}
+		}
+	}
+
+	void render()
+	{
+		if (!visible) return;
+		update_geometry();
+
+		// overlay
+		SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
+		SDL_SetRenderDrawColor(renderer, 0, 0, 0, 160);
+		SDL_Rect full = { 0,0,win_w,win_h };
+		SDL_RenderFillRect(renderer, &full);
+
+		// panel
+		roundedBoxRGBA(renderer, panel_x, panel_y, panel_x + panel_w, panel_y + panel_h, 10, 28, 28, 34, 240);
+
+		// header bar
+		roundedBoxRGBA(renderer, panel_x, panel_y, panel_x + panel_w, panel_y + 64, 8, 60, 58, 76, 255);
+		render_text_large(u8"设置", panel_x + margin, panel_y + 12, { 245,245,245,255 });
+	
+
+		if (!show_tutorial)
+		{
+			// Tutorial button
+			SDL_Rect r_tutorial = { panel_x + margin, panel_y + margin + 100, panel_w - 2 * margin, 36 };
+			roundedBoxRGBA(renderer, r_tutorial.x, r_tutorial.y, r_tutorial.x + r_tutorial.w, r_tutorial.y + r_tutorial.h, 6, 70, 70, 80, 255);
+			render_text(u8"查看教程", r_tutorial.x + 18, r_tutorial.y + 8, { 250,250,250,255 });
+
+			// BGM row
+			render_text(u8"背景音乐", panel_x + margin, panel_y + margin + 50, { 230,230,230,255 });
+			draw_toggle(panel_x + margin+120, panel_y + margin + 50, bgm_enabled);
+
+			// Volume (moved down)
+			render_text(u8"音量", panel_x + margin, panel_y + margin + 150, { 220,220,220,255 });
+			SDL_Rect r_slider = get_slider_rect();
+			roundedBoxRGBA(renderer, r_slider.x, r_slider.y, r_slider.x + r_slider.w, r_slider.y + r_slider.h, 6, 48, 48, 58, 255);
+			int fill_w = (int)((double)volume / 128.0 * r_slider.w);
+			boxRGBA(renderer, r_slider.x, r_slider.y, r_slider.x + fill_w, r_slider.y + r_slider.h, 140, 110, 170, 255);
+			filledCircleRGBA(renderer, r_slider.x + fill_w, r_slider.y + r_slider.h/2, 10, 255,255,255,240);
+			render_text_small(std::to_string((int)((double)volume/128.0*100)) + std::string(" %"), r_slider.x + r_slider.w + 12, r_slider.y + 2, {200,200,200,255});
+
+			// footer hint
+			render_text_small(u8"按 Enter/Esc 关闭设置", panel_x + margin, panel_y + panel_h - margin - 12, { 170,170,180,200 });
+		}
+		else
+		{
+			// tutorial page
+			render_text(u8"教程", panel_x + margin, panel_y + 12, { 245,245,245,255 });
+
+			int text_x = panel_x + margin;
+			int text_y = panel_y + margin + 48;
+			int line_h = 22;
+			int max_visible = (panel_h - 2*margin - 100) / line_h;
+			for (int i = 0; i < (int)tutorial_lines.size(); ++i)
+			{
+				int idx = i + tutorial_scroll;
+				if (idx < 0 || idx >= (int)tutorial_lines.size()) break;
+				render_text(tutorial_lines[idx], text_x, text_y + (i * line_h), { 220,220,220,255 });
+				if (i >= max_visible) break;
+			}
+
+			// Back button
+			SDL_Rect r_back = { panel_x + margin, panel_y + panel_h - margin - 44, 96, 34 };
+			roundedBoxRGBA(renderer, r_back.x, r_back.y, r_back.x + r_back.w, r_back.y + r_back.h, 6, 70,70,80,255);
+			render_text(u8"返回", r_back.x + 20, r_back.y + 8, {250,250,250,255});
+		}
+	}
+
+	bool quit_requested() const { return request_quit; }
+
+	void destroy()
+	{
+		visible = false;
+		request_quit = false;
+		dragging_slider = false;
+		show_tutorial = false;
+	}
+
+private:
+	SDL_Window* window = nullptr;
+	SDL_Renderer* renderer = nullptr;
+	TTF_Font* font = nullptr;
+
+	bool visible = false;
+	bool request_quit = false;
+
+	bool bgm_enabled = true;
+	int volume = 128; // 0..128
+	bool dragging_slider = false;
+
+	int win_w = 1280, win_h = 720;
+	int panel_w = 520, panel_h = 360;
+	int panel_x = 0, panel_y = 0;
+	int margin = 24;
+
+	bool show_tutorial = false;
+	std::vector<std::string> tutorial_lines;
+	int tutorial_scroll = 0;
+
+	void update_geometry()
+	{
+		SDL_GetWindowSize(window, &win_w, &win_h);
+		panel_x = (win_w - panel_w) / 2;
+		panel_y = (win_h - panel_h) / 2;
+	}
+
+	bool point_in_rect(int x, int y, const SDL_Rect& r) const
+	{
+		return (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h);
+	}
+
+	SDL_Rect get_slider_rect() const
+	{
+		SDL_Rect r;
+		r.x = panel_x + margin;
+		r.y = panel_y + margin + 170; // moved down
+		r.w = panel_w - 2 * margin - 80;
+		r.h = 28;
+		return r;
+	}
+
+	void update_slider_with_mouse(int mx)
+	{
+		SDL_Rect r = get_slider_rect();
+		int relx = mx - r.x;
+		relx = std::max(0, std::min(relx, r.w));
+		volume = (int)((double)relx / r.w * 128.0);
+		apply_volume();
+	}
+
+	void draw_toggle(int x, int y, bool on)
+	{
+		int w = 48, h = 28;
+		roundedBoxRGBA(renderer, x, y, x + w, y + h, h/2, 60, 60, 70, 255);
+		if (on)
+		{
+			boxRGBA(renderer, x + w/2, y+4, x + w - 4, y + h - 4, 120,180,120,255);
+			filledCircleRGBA(renderer, x + w - 12, y + h/2, 8, 255,255,255,255);
+		}
+		else
+		{
+			boxRGBA(renderer, x + 4, y+4, x + w/2, y + h - 4, 160,120,140,255);
+			filledCircleRGBA(renderer, x + 12, y + h/2, 8, 255,255,255,200);
+		}
+	}
+
+	void render_text(const std::string& txt, int x, int y, SDL_Color col)
+	{
+		if (!font) return;
+		SDL_Surface* s = TTF_RenderUTF8_Blended(font, txt.c_str(), col);
+		if (!s) return;
+		SDL_Texture* t = SDL_CreateTextureFromSurface(renderer, s);
+		if (!t) { SDL_FreeSurface(s); return; }
+		SDL_Rect dst = { x, y, s->w, s->h };
+		SDL_RenderCopy(renderer, t, nullptr, &dst);
+		SDL_DestroyTexture(t);
+		SDL_FreeSurface(s);
+	}
+
+	void render_text_small(const std::string& txt, int x, int y, SDL_Color col)
+	{
+		render_text(txt, x, y, col);
+	}
+
+	void render_text_large(const std::string& txt, int x, int y, SDL_Color col)
+	{
+		// emulate larger text by scaling current font render
+		render_text(txt, x, y, col);
+	}
+
+	void apply_bgm_enabled()
+	{
+		if (bgm_enabled) Mix_ResumeMusic(); else Mix_PauseMusic();
+	}
+
+	void apply_volume()
+	{
+		Mix_Volume(-1, volume);
+		Mix_VolumeMusic(volume);
+	}
+
+};
+
+#endif // !_SETTINGS_PANEL_H_

@@ -1,0 +1,138 @@
+﻿#pragma once
+#ifndef _START_SCREEN_H_
+#define _START_SCREEN_H_
+
+#include <SDL.h>
+#include <SDL_ttf.h>
+#include <string>
+#include <cmath>
+#include <iostream>
+
+class StartScreen
+{
+public:
+	StartScreen() = default;
+	~StartScreen() { destroy(); }
+
+	// 使用已打开的 TTF_Font（由 ResourcesManager 提供）
+	bool init(SDL_Renderer* renderer, TTF_Font* font)
+	{
+		if (!renderer || !font) return false;
+		this->renderer = renderer;
+		this->font = font;
+
+		text = u8"按 Enter 开始游戏";
+		color = { 255,255,255,255 };
+
+		SDL_Surface* surf = TTF_RenderUTF8_Blended(font, text.c_str(), color);
+		if (!surf)
+		{
+			std::cerr << "StartScreen: TTF_RenderUTF8_Blended failed: " << TTF_GetError() << std::endl;
+			return false;
+		}
+		tex = SDL_CreateTextureFromSurface(renderer, surf);
+		if (!tex)
+		{
+			std::cerr << "StartScreen: CreateTexture failed: " << SDL_GetError() << std::endl;
+			SDL_FreeSurface(surf);
+			return false;
+		}
+		text_w = surf->w;
+		text_h = surf->h;
+		SDL_FreeSurface(surf);
+
+		// 获取渲染目标大小（若失败使用常用默认）
+		if (SDL_GetRendererOutputSize(renderer, &win_w, &win_h) != 0)
+			win_w = 1280, win_h = 720;
+
+		is_done = false;
+		want_quit = false;
+		time_acc = 0.0;
+		current_alpha = 255;
+		return true;
+	}
+
+	void handle_event(const SDL_Event& e)
+	{
+		if (e.type == SDL_QUIT) want_quit = true;
+		else if (e.type == SDL_KEYDOWN)
+		{
+			if (e.key.keysym.sym == SDLK_RETURN || e.key.keysym.sym == SDLK_KP_ENTER)
+				is_done = true;
+			else if (e.key.keysym.sym == SDLK_ESCAPE)
+				want_quit = true;
+		}
+	}
+
+	void update(double dt)
+	{
+		time_acc += dt;
+		double t = std::sin(time_acc * 2.0) * 0.5 + 0.5; // 0..1
+		current_alpha = (Uint8)(160 + 95 * t); // 160..255
+	}
+
+	void render()
+	{
+		// 半透明黑色覆盖
+		SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
+		SDL_SetRenderDrawColor(renderer, 0, 0, 0, 200);
+		SDL_Rect full = { 0,0,win_w,win_h };
+		SDL_RenderFillRect(renderer, &full);
+
+		// 主提示文字
+		if (tex)
+		{
+			SDL_SetTextureBlendMode(tex, SDL_BLENDMODE_BLEND);
+			SDL_SetTextureAlphaMod(tex, current_alpha);
+			SDL_Rect dst;
+			dst.w = text_w;
+			dst.h = text_h;
+			dst.x = (win_w - dst.w) / 2;
+			dst.y = (win_h - dst.h) / 2;
+			SDL_RenderCopy(renderer, tex, nullptr, &dst);
+		}
+
+		// 小提示
+		const char* hint = u8"按 Enter 开始 / Press Enter to Start";
+		SDL_Color hintCol = { 200,200,200,200 };
+		SDL_Surface* s2 = TTF_RenderUTF8_Blended(font, hint, hintCol);
+		if (s2)
+		{
+			SDL_Texture* t2 = SDL_CreateTextureFromSurface(renderer, s2);
+			if (t2)
+			{
+				int w = s2->w, h = s2->h;
+				SDL_Rect d2 = { (win_w - w) / 2, (win_h - s2->h) / 2 + text_h + 16, w, h };
+				SDL_SetTextureAlphaMod(t2, 200);
+				SDL_RenderCopy(renderer, t2, nullptr, &d2);
+				SDL_DestroyTexture(t2);
+			}
+			SDL_FreeSurface(s2);
+		}
+	}
+
+	bool finished() const { return is_done; }
+	bool quit_requested() const { return want_quit; }
+
+	void destroy()
+	{
+		if (tex) { SDL_DestroyTexture(tex); tex = nullptr; }
+		// 字体由 ResourcesManager 管理，不在此释放
+		font = nullptr;
+	}
+
+private:
+	SDL_Renderer* renderer = nullptr;
+	TTF_Font* font = nullptr;
+	SDL_Texture* tex = nullptr;
+	std::string text;
+	SDL_Color color;
+	int text_w = 0, text_h = 0;
+	int win_w = 0, win_h = 0;
+	bool is_done = false;
+	bool want_quit = false;
+	double time_acc = 0.0;
+	Uint8 current_alpha = 255;
+};
+
+#endif // !_START_SCREEN_H_

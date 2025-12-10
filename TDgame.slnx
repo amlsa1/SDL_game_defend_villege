@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="TDgame/TDgame.vcxproj" Id="0f2234ae-465f-483f-be4c-397d96af2a21" />
+</Solution>

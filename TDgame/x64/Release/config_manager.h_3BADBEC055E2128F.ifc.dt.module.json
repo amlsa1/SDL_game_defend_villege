@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "revision": 0,
+    "rules": [
+        {
+            "primary-output": "x64\\Release\\config_manager.obj",
+            "outputs": [
+                "x64\\Release\\config_manager.h_3BADBEC055E2128F.ifc.dt.module.json",
+                "x64\\Release\\config_manager.h_3BADBEC055E2128F.ifc.dt.d.json",
+                "x64\\Release\\config_manager.h.ifc"
+            ],
+            "provides": [
+                {
+                    "logical-name": "D:\\MY Files\\code\\TDgame\\TDgame\\config_manager.h",
+                    "source-path": "d:\\my files\\code\\tdgame\\tdgame\\config_manager.h",
+                    "lookup-method": "absolute"
+                }
+            ],
+            "requires": []
+        }
+    ]
+}

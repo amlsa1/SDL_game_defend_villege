@@ -1,0 +1,826 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\MY Files\\code\\TDgame\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\shell_bullet.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\shell_bullet.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\bullet_type.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\bullet_type.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\axe_bullet.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\axe_bullet.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\arrow_bullet.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\arrow_bullet.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\bullet.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\bullet.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\slim_enemy.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\slim_enemy.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\skeleton_enemy.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\skeleton_enemy.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\king_slim_enemy.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\king_slim_enemy.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\goblin_priest_enemy.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\goblin_priest_enemy.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\goblin_enemy.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\goblin_enemy.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\enemy_type.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\enemy_type.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\enemy.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\enemy.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\bullet_manager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\bullet_manager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\resources_manager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\resources_manager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\tower_manager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\tower_manager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\wave_manager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\wave_manager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\player_manager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\player_manager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\home_manager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\home_manager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\game_manager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\game_manager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\enemy_manager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\enemy_manager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\config_manager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\config_manager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\coin_manager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\coin_manager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\route.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\route.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\facing.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\facing.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\coin_prop.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\coin_prop.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\animation.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\animation.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\manager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\manager.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\axeman_tower.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\axeman_tower.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\archer_tower.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\archer_tower.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\gunner_tower.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\gunner_tower.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\tower.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\tower.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\tower_type.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\tower_type.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\banner.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\banner.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\status_bar.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\status_bar.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\upgrade_panel.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\upgrade_panel.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\settings_panel.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\settings_panel.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\place_panel.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\place_panel.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\panel.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\panel.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\wave.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\wave.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\vector2.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\vector2.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\timer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\timer.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\map.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\map.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\start_screen.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\start_screen.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\tile.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\tile.h||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\level.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\level.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\config.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\config.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|D:\\MY Files\\code\\TDgame\\TDgame\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}",
+      "RelativeMoniker": "D:0:0:{0F2234AE-465F-483F-BE4C-397D96AF2A21}|TDgame\\TDgame.vcxproj|solutionrelative:TDgame\\main.cpp||{D0E1A5C6-B359-4E41-9B60-3365922C2A22}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "panel.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\panel.h",
+              "RelativeDocumentMoniker": "TDgame\\panel.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\panel.h",
+              "RelativeToolTip": "TDgame\\panel.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T10:34:40.475Z",
+              "IsPinned": true,
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "shell_bullet.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\shell_bullet.h",
+              "RelativeDocumentMoniker": "TDgame\\shell_bullet.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\shell_bullet.h",
+              "RelativeToolTip": "TDgame\\shell_bullet.h",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAowHYAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T03:16:24.867Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "bullet_type.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\bullet_type.h",
+              "RelativeDocumentMoniker": "TDgame\\bullet_type.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\bullet_type.h",
+              "RelativeToolTip": "TDgame\\bullet_type.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T03:28:41.881Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "axe_bullet.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\axe_bullet.h",
+              "RelativeDocumentMoniker": "TDgame\\axe_bullet.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\axe_bullet.h",
+              "RelativeToolTip": "TDgame\\axe_bullet.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFAAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T03:14:22.932Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "arrow_bullet.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\arrow_bullet.h",
+              "RelativeDocumentMoniker": "TDgame\\arrow_bullet.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\arrow_bullet.h",
+              "RelativeToolTip": "TDgame\\arrow_bullet.h",
+              "ViewState": "AgIAAB0AAAAAAAAAAAAUwC0AAAACAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T02:55:37.654Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "bullet.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\bullet.h",
+              "RelativeDocumentMoniker": "TDgame\\bullet.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\bullet.h",
+              "RelativeToolTip": "TDgame\\bullet.h",
+              "ViewState": "AgIAAH0AAAAAAAAAAAAUwJoAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T02:37:13.962Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "slim_enemy.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\slim_enemy.h",
+              "RelativeDocumentMoniker": "TDgame\\slim_enemy.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\slim_enemy.h",
+              "RelativeToolTip": "TDgame\\slim_enemy.h",
+              "ViewState": "AgIAADcAAAAAAAAAAAAUwE0AAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T14:47:06.303Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "skeleton_enemy.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\skeleton_enemy.h",
+              "RelativeDocumentMoniker": "TDgame\\skeleton_enemy.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\skeleton_enemy.h",
+              "RelativeToolTip": "TDgame\\skeleton_enemy.h",
+              "ViewState": "AgIAADcAAAAAAAAAAAAUwEEAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T14:47:05.65Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "goblin_enemy.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\goblin_enemy.h",
+              "RelativeDocumentMoniker": "TDgame\\goblin_enemy.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\goblin_enemy.h",
+              "RelativeToolTip": "TDgame\\goblin_enemy.h",
+              "ViewState": "AgIAAEUAAAAAAAAAAAAAAGUAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T14:52:22.652Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "goblin_priest_enemy.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\goblin_priest_enemy.h",
+              "RelativeDocumentMoniker": "TDgame\\goblin_priest_enemy.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\goblin_priest_enemy.h",
+              "RelativeToolTip": "TDgame\\goblin_priest_enemy.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAGgAAAAiAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T14:47:09.433Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "king_slim_enemy.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\king_slim_enemy.h",
+              "RelativeDocumentMoniker": "TDgame\\king_slim_enemy.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\king_slim_enemy.h",
+              "RelativeToolTip": "TDgame\\king_slim_enemy.h",
+              "ViewState": "AgIAAFMAAAAAAAAAAAAwwGYAAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T14:47:14.435Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "enemy_type.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\enemy_type.h",
+              "RelativeDocumentMoniker": "TDgame\\enemy_type.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\enemy_type.h",
+              "RelativeToolTip": "TDgame\\enemy_type.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAaAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T14:47:19.034Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "enemy.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\enemy.h",
+              "RelativeDocumentMoniker": "TDgame\\enemy.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\enemy.h",
+              "RelativeToolTip": "TDgame\\enemy.h",
+              "ViewState": "AgIAABwBAAAAAAAAAAAAAEwBAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T14:52:20.858Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "bullet_manager.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\bullet_manager.h",
+              "RelativeDocumentMoniker": "TDgame\\bullet_manager.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\bullet_manager.h",
+              "RelativeToolTip": "TDgame\\bullet_manager.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T03:24:30.947Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "resources_manager.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\resources_manager.h",
+              "RelativeDocumentMoniker": "TDgame\\resources_manager.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\resources_manager.h",
+              "RelativeToolTip": "TDgame\\resources_manager.h",
+              "ViewState": "AgIAAJYAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T08:42:07.54Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "tower_manager.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\tower_manager.h",
+              "RelativeDocumentMoniker": "TDgame\\tower_manager.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\tower_manager.h",
+              "RelativeToolTip": "TDgame\\tower_manager.h",
+              "ViewState": "AgIAAHUAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T08:41:13.289Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "wave_manager.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\wave_manager.h",
+              "RelativeDocumentMoniker": "TDgame\\wave_manager.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\wave_manager.h",
+              "RelativeToolTip": "TDgame\\wave_manager.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAANMAAAAbAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-08T14:18:41.917Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "player_manager.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\player_manager.h",
+              "RelativeDocumentMoniker": "TDgame\\player_manager.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\player_manager.h",
+              "RelativeToolTip": "TDgame\\player_manager.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADIBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T11:02:37.022Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "home_manager.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\home_manager.h",
+              "RelativeDocumentMoniker": "TDgame\\home_manager.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\home_manager.h",
+              "RelativeToolTip": "TDgame\\home_manager.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-08T14:14:20.364Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "game_manager.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\game_manager.h",
+              "RelativeDocumentMoniker": "TDgame\\game_manager.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\game_manager.h",
+              "RelativeToolTip": "TDgame\\game_manager.h",
+              "ViewState": "AgIAAOQAAAAAAAAAAAAAABMAAAAQAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T08:42:08.722Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "enemy_manager.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\enemy_manager.h",
+              "RelativeDocumentMoniker": "TDgame\\enemy_manager.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\enemy_manager.h",
+              "RelativeToolTip": "TDgame\\enemy_manager.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T08:42:09.834Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "config_manager.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\config_manager.h",
+              "RelativeDocumentMoniker": "TDgame\\config_manager.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\config_manager.h",
+              "RelativeToolTip": "TDgame\\config_manager.h",
+              "ViewState": "AgIAAGMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T09:21:54.168Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "coin_manager.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\coin_manager.h",
+              "RelativeDocumentMoniker": "TDgame\\coin_manager.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\coin_manager.h",
+              "RelativeToolTip": "TDgame\\coin_manager.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T08:42:10.373Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "route.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\route.h",
+              "RelativeDocumentMoniker": "TDgame\\route.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\route.h",
+              "RelativeToolTip": "TDgame\\route.h",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T15:20:04.177Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "facing.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\facing.h",
+              "RelativeDocumentMoniker": "TDgame\\facing.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\facing.h",
+              "RelativeToolTip": "TDgame\\facing.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T03:34:55.564Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "coin_prop.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\coin_prop.h",
+              "RelativeDocumentMoniker": "TDgame\\coin_prop.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\coin_prop.h",
+              "RelativeToolTip": "TDgame\\coin_prop.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T09:06:03.257Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "animation.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\animation.h",
+              "RelativeDocumentMoniker": "TDgame\\animation.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\animation.h",
+              "RelativeToolTip": "TDgame\\animation.h",
+              "ViewState": "AgIAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T14:54:22.372Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "manager.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\manager.h",
+              "RelativeDocumentMoniker": "TDgame\\manager.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\manager.h",
+              "RelativeToolTip": "TDgame\\manager.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T08:42:08.144Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "axeman_tower.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\axeman_tower.h",
+              "RelativeDocumentMoniker": "TDgame\\axeman_tower.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\axeman_tower.h",
+              "RelativeToolTip": "TDgame\\axeman_tower.h",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAAAcAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T08:38:57.721Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "archer_tower.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\archer_tower.h",
+              "RelativeDocumentMoniker": "TDgame\\archer_tower.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\archer_tower.h",
+              "RelativeToolTip": "TDgame\\archer_tower.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T08:36:26.321Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "gunner_tower.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\gunner_tower.h",
+              "RelativeDocumentMoniker": "TDgame\\gunner_tower.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\gunner_tower.h",
+              "RelativeToolTip": "TDgame\\gunner_tower.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T08:39:48.234Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "tower.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\tower.h",
+              "RelativeDocumentMoniker": "TDgame\\tower.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\tower.h",
+              "RelativeToolTip": "TDgame\\tower.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T03:30:57.533Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "tower_type.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\tower_type.h",
+              "RelativeDocumentMoniker": "TDgame\\tower_type.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\tower_type.h",
+              "RelativeToolTip": "TDgame\\tower_type.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T03:33:14.676Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "banner.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\banner.h",
+              "RelativeDocumentMoniker": "TDgame\\banner.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\banner.h",
+              "RelativeToolTip": "TDgame\\banner.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T10:57:22.598Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "status_bar.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\status_bar.h",
+              "RelativeDocumentMoniker": "TDgame\\status_bar.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\status_bar.h",
+              "RelativeToolTip": "TDgame\\status_bar.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T09:41:08.85Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "upgrade_panel.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\upgrade_panel.h",
+              "RelativeDocumentMoniker": "TDgame\\upgrade_panel.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\upgrade_panel.h",
+              "RelativeToolTip": "TDgame\\upgrade_panel.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T10:55:35.115Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "settings_panel.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\settings_panel.h",
+              "RelativeDocumentMoniker": "TDgame\\settings_panel.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\settings_panel.h",
+              "RelativeToolTip": "TDgame\\settings_panel.h",
+              "ViewState": "AgIAAH0BAAAAAAAAAAAAAA0AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T11:41:52.071Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "place_panel.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\place_panel.h",
+              "RelativeDocumentMoniker": "TDgame\\place_panel.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\place_panel.h",
+              "RelativeToolTip": "TDgame\\place_panel.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T10:54:32.585Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "wave.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\wave.h",
+              "RelativeDocumentMoniker": "TDgame\\wave.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\wave.h",
+              "RelativeToolTip": "TDgame\\wave.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T15:32:28.401Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "vector2.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\vector2.h",
+              "RelativeDocumentMoniker": "TDgame\\vector2.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\vector2.h",
+              "RelativeToolTip": "TDgame\\vector2.h",
+              "ViewState": "AgIAACcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T15:32:02.911Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "timer.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\timer.h",
+              "RelativeDocumentMoniker": "TDgame\\timer.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\timer.h",
+              "RelativeToolTip": "TDgame\\timer.h",
+              "ViewState": "AgIAABgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T12:00:55.597Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "map.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\map.h",
+              "RelativeDocumentMoniker": "TDgame\\map.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\map.h",
+              "RelativeToolTip": "TDgame\\map.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAPAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T15:17:29.909Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "start_screen.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\start_screen.h",
+              "RelativeDocumentMoniker": "TDgame\\start_screen.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\start_screen.h",
+              "RelativeToolTip": "TDgame\\start_screen.h",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAHoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T11:31:27.124Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "tile.h",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\tile.h",
+              "RelativeDocumentMoniker": "TDgame\\tile.h",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\tile.h",
+              "RelativeToolTip": "TDgame\\tile.h",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
+              "WhenOpened": "2025-12-09T15:24:48.38Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "level.json",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\level.json",
+              "RelativeDocumentMoniker": "TDgame\\level.json",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\level.json",
+              "RelativeToolTip": "TDgame\\level.json",
+              "ViewState": "AgIAAHUAAAAAAAAAAAAAAI4AAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-09T14:44:08.62Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "config.json",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\config.json",
+              "RelativeDocumentMoniker": "TDgame\\config.json",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\config.json",
+              "RelativeToolTip": "TDgame\\config.json",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABYAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-12-09T12:28:33.811Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "main.cpp",
+              "DocumentMoniker": "D:\\MY Files\\code\\TDgame\\TDgame\\main.cpp",
+              "RelativeDocumentMoniker": "TDgame\\main.cpp",
+              "ToolTip": "D:\\MY Files\\code\\TDgame\\TDgame\\main.cpp",
+              "RelativeToolTip": "TDgame\\main.cpp",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000677|",
+              "WhenOpened": "2025-12-09T11:09:46.242Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

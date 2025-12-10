@@ -1,0 +1,192 @@
+﻿#pragma once
+#ifndef _SETTINGS_PANEL_H_
+#define _SETTINGS_PANEL_H_
+
+#include <SDL.h>
+#include <SDL_ttf.h>
+#include <SDL_mixer.h>
+#include <SDL2_gfxPrimitives.h>
+#include <string>
+
+class SettingsPanel
+{
+public:
+	SettingsPanel() = default;
+	~SettingsPanel() { destroy(); }
+
+	bool init(SDL_Window* win, SDL_Renderer* ren, TTF_Font* f)
+	{
+		if (!win || !ren || !f) return false;
+		window = win;
+		renderer = ren;
+		font = f;
+
+		visible = false;
+		bgm_enabled = true;
+		volume = Mix_VolumeMusic(-1); // 获取当前音乐音量
+
+		// panel geometry - increased height and spacing
+		panel_w = 380;
+		panel_h = 220;
+		margin = 20;
+
+		return true;
+	}
+
+	void show() { visible = true; }
+	void hide() { visible = false; }
+	bool is_visible() const { return visible; }
+
+	void handle_event(const SDL_Event& e)
+	{
+		if (!visible) return;
+
+		if (e.type == SDL_QUIT)
+		{
+			request_quit = true;
+			return;
+		}
+
+		if (e.type == SDL_MOUSEBUTTONDOWN && e.button.button == SDL_BUTTON_LEFT)
+		{
+			int mx = e.button.x, my = e.button.y;
+			update_geometry();
+
+			// bgm checkbox
+			SDL_Rect r_bgm = { panel_x + margin, panel_y + margin + 10, 18, 18 };
+			if (point_in_rect(mx, my, r_bgm))
+			{
+				bgm_enabled = !bgm_enabled;
+				apply_bgm_enabled();
+				return;
+			}
+
+			// volume slider area
+			SDL_Rect r_slider = { panel_x + margin, panel_y + margin + 70, panel_w - 2 * margin, 28 };
+			if (point_in_rect(mx, my, r_slider))
+			{
+				int relx = mx - r_slider.x;
+				if (relx < 0) relx = 0;
+				if (relx > r_slider.w) relx = r_slider.w;
+				volume = (int)((double)relx / r_slider.w * 128.0);
+				apply_volume();
+				return;
+			}
+		}
+
+		// close with Esc or Enter
+		if (e.type == SDL_KEYDOWN)
+		{
+			if (e.key.keysym.sym == SDLK_ESCAPE || e.key.keysym.sym == SDLK_RETURN)
+				hide();
+		}
+	}
+
+	void render()
+	{
+		if (!visible) return;
+		update_geometry();
+
+		// darken background
+		SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
+		SDL_SetRenderDrawColor(renderer, 0, 0, 0, 160);
+		SDL_Rect full = { 0,0,win_w,win_h };
+		SDL_RenderFillRect(renderer, &full);
+
+		// panel background
+		roundedBoxRGBA(renderer, panel_x, panel_y, panel_x + panel_w, panel_y + panel_h, 8, 40, 40, 48, 230);
+
+		// Title
+		render_text(u8"设置", panel_x + margin, panel_y + margin - 2, { 255,255,255,255 });
+
+		// bgm checkbox + label (spaced)
+		draw_checkbox(panel_x + margin, panel_y + margin + 10, bgm_enabled);
+		render_text(u8"背景音乐", panel_x + margin + 26, panel_y + margin + 6, { 220,220,220,255 });
+
+		// volume label + slider (larger)
+		render_text(u8"音量", panel_x + margin, panel_y + margin + 46, { 220,220,220,255 });
+		SDL_Rect r_slider = { panel_x + margin, panel_y + margin + 70, panel_w - 2 * margin, 28 };
+		roundedBoxRGBA(renderer, r_slider.x, r_slider.y, r_slider.x + r_slider.w, r_slider.y + r_slider.h, 6, 80, 80, 90, 255);
+		int fill_w = (int)((double)volume / 128.0 * r_slider.w);
+		boxRGBA(renderer, r_slider.x, r_slider.y, r_slider.x + fill_w, r_slider.y + r_slider.h, 160, 120, 160, 255);
+		int knob_x = r_slider.x + fill_w;
+		filledCircleRGBA(renderer, knob_x, r_slider.y + r_slider.h / 2, 8, 255, 255, 255, 220);
+
+		// hint (moved down)
+		render_text(u8"按 Enter/Esc 关闭设置", panel_x + margin, panel_y + panel_h - 28, { 180,180,180,200 });
+	}
+
+	bool quit_requested() const { return request_quit; }
+
+	// 清理
+	void destroy()
+	{
+		visible = false;
+		request_quit = false;
+	}
+
+private:
+	SDL_Window* window = nullptr;
+	SDL_Renderer* renderer = nullptr;
+	TTF_Font* font = nullptr;
+
+	bool visible = false;
+	bool request_quit = false;
+
+	bool bgm_enabled = true;
+	int volume = 128; // 0..128
+
+	int win_w = 1280, win_h = 720;
+	int panel_w = 380, panel_h = 220;
+	int panel_x = 0, panel_y = 0;
+	int margin = 12;
+
+	void update_geometry()
+	{
+		SDL_GetWindowSize(window, &win_w, &win_h);
+		panel_x = (win_w - panel_w) / 2;
+		panel_y = (win_h - panel_h) / 2;
+	}
+
+	bool point_in_rect(int x, int y, const SDL_Rect& r) const
+	{
+		return (x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h);
+	}
+
+	void draw_checkbox(int x, int y, bool checked)
+	{
+		SDL_Rect r = { x, y, 18, 18 };
+		rectangleRGBA(renderer, r.x, r.y, r.x + r.w, r.y + r.h, 200, 200, 200, 200);
+		if (checked)
+			boxRGBA(renderer, r.x + 3, r.y + 3, r.x + r.w - 3, r.y + r.h - 3, 160, 120, 160, 255);
+	}
+
+	void render_text(const std::string& txt, int x, int y, SDL_Color col)
+	{
+		if (!font) return;
+		SDL_Surface* s = TTF_RenderUTF8_Blended(font, txt.c_str(), col);
+		if (!s) return;
+		SDL_Texture* t = SDL_CreateTextureFromSurface(renderer, s);
+		if (!t) { SDL_FreeSurface(s); return; }
+		SDL_Rect dst = { x, y, s->w, s->h };
+		SDL_RenderCopy(renderer, t, nullptr, &dst);
+		SDL_DestroyTexture(t);
+		SDL_FreeSurface(s);
+	}
+
+	void apply_bgm_enabled()
+	{
+		if (bgm_enabled)
+			Mix_ResumeMusic();
+		else
+			Mix_PauseMusic();
+	}
+
+	void apply_volume()
+	{
+		Mix_Volume(-1, volume);
+		Mix_VolumeMusic(volume);
+	}
+};
+
+#endif // !_SETTINGS_PANEL_H_

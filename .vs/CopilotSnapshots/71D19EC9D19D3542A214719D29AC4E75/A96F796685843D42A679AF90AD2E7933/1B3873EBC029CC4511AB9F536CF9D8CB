@@ -1,0 +1,179 @@
+﻿#ifndef _WAVE_MANAGER_H_
+#define _WAVE_MANAGER_H_
+
+#include "timer.h"
+#include "manager.h"
+#include "config_manager.h"
+#include "enemy_manager.h"
+#include "coin_manager.h"
+#include <iostream>
+
+class WaveManager : public Manager<WaveManager>
+{
+	friend class Manager<WaveManager>;
+
+public:
+	void on_update(double delta)
+	{
+		static ConfigManager* instance = ConfigManager::instance();
+
+		if (instance->is_game_over)
+			return;
+
+		if (!is_wave_started)
+			timer_start_wave.on_update(delta);
+		else
+			timer_spawn_enemy.on_update(delta);
+
+		if (is_spawned_last_enemy && EnemyManager::instance()->check_cleared())
+		{
+			CoinManager::instance()->increase_coin(instance->wave_list[idx_wave].rawards);
+
+			idx_wave++;
+
+			if (idx_wave >= instance->wave_list.size())
+			{
+				instance->is_game_win = true;
+				instance->is_game_over = true;
+			}
+			else
+			{
+				idx_spawn_event = 0;
+				is_wave_started = false;
+				is_spawned_last_enemy = false;
+
+				const Wave& wave = instance->wave_list[idx_wave];
+				timer_start_wave.set_wait_time(wave.interval);
+				timer_start_wave.restart();
+			}
+		}
+	}
+
+	// 新增查询接口，供渲染使用（保留现有）
+	int get_current_wave_index() const { return idx_wave; }
+	int get_total_waves() const { return (int)ConfigManager::instance()->wave_list.size(); }
+	bool is_wave_active() const { return is_wave_started; }
+	bool is_wave_spawning_finished() const { return is_spawned_last_enemy; }
+	int get_current_wave_spawned_count() const { return idx_spawn_event; }
+	int get_current_wave_total_count() const
+	{
+		const auto& waves = ConfigManager::instance()->wave_list;
+		if (idx_wave >= 0 && idx_wave < (int)waves.size())
+			return (int)waves[idx_wave].spawn_event_list.size();
+		return 0;
+	}
+	double get_time_to_next_wave() const
+	{
+		if (!is_wave_started)
+			return timer_start_wave.get_remaining();
+		return 0.0;
+	}
+
+protected:
+	WaveManager()
+	{
+		static const std::vector<Wave>& wave_list = ConfigManager::instance()->wave_list;
+
+		// ensure there is at least one wave
+		if (wave_list.empty()) return;
+
+		timer_start_wave.set_one_shot(true);
+		timer_start_wave.set_wait_time(wave_list[0].interval);
+		timer_start_wave.set_on_timeout(
+			[&]()
+			{
+				is_wave_started = true;
+				// start spawning first event
+				if (!wave_list[idx_wave].spawn_event_list.empty())
+				{
+					double iv = wave_list[idx_wave].spawn_event_list[0].interval;
+					if (iv <= 0.0)
+					{
+						// immediate spawn
+						spawn_next_event();
+					}
+					else
+					{
+						timer_spawn_enemy.set_wait_time(iv);
+						timer_spawn_enemy.restart();
+					}
+				}
+			}
+		);
+
+		timer_spawn_enemy.set_one_shot(true);
+		timer_spawn_enemy.set_on_timeout([&]() { spawn_next_event(); });
+
+		// If initial interval is zero or negative, start immediately
+		if (wave_list[0].interval <= 0.0)
+		{
+			is_wave_started = true;
+			if (!wave_list[0].spawn_event_list.empty())
+			{
+				double iv = wave_list[0].spawn_event_list[0].interval;
+				if (iv <= 0.0)
+				{
+					spawn_next_event();
+				}
+				else
+				{
+					timer_spawn_enemy.set_wait_time(iv);
+					timer_spawn_enemy.restart();
+				}
+			}
+		}
+
+	}
+
+	~WaveManager() = default;
+
+private:
+	int idx_wave = 0;
+	int idx_spawn_event = 0;
+	Timer timer_start_wave;
+	Timer timer_spawn_enemy;
+	bool is_wave_started = false;
+	bool is_spawned_last_enemy = false;
+
+	// helper to spawn next event; used by timer and immediate calls
+	void spawn_next_event()
+	{
+		const std::vector<Wave>& wave_list = ConfigManager::instance()->wave_list;
+		if (idx_wave < 0 || idx_wave >= (int)wave_list.size()) return;
+
+		const std::vector<Wave::SpawnEvent>& spawn_event_list = wave_list[idx_wave].spawn_event_list;
+		if (idx_spawn_event >= (int)spawn_event_list.size())
+		{
+			is_spawned_last_enemy = true;
+			return;
+		}
+
+		const Wave::SpawnEvent& spawn_event = spawn_event_list[idx_spawn_event];
+		// debug log
+		std::cerr << "WaveManager: spawning enemy type=" << (int)spawn_event.enemy_type << " point=" << spawn_event.spawn_point << " (wave=" << idx_wave << ", event=" << idx_spawn_event << ")\n";
+		EnemyManager::instance()->spawn_enemy(spawn_event.enemy_type, spawn_event.spawn_point);
+
+		idx_spawn_event++;
+
+		if (idx_spawn_event >= (int)spawn_event_list.size())
+		{
+			is_spawned_last_enemy = true;
+			return;
+		}
+
+		double next_iv = spawn_event_list[idx_spawn_event].interval;
+		if (next_iv <= 0.0)
+		{
+			// immediate chain spawn
+			spawn_next_event();
+		}
+		else
+		{
+			timer_spawn_enemy.set_wait_time(next_iv);
+			timer_spawn_enemy.restart();
+		}
+	}
+
+};
+
+#endif // !_WAVE_MANAGER_H_
